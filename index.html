@@ -1,635 +1,424 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-
-  <!-- Schema -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Electrician",
-      "name": "JV Home Services",
-      "image": "https://yourdomain.com/ima.jfif",
-      "url": "https://yourdomain.com/electrician-near-me.html",
-      "telephone": "+91-8939726916",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Chennai",
-        "addressRegion": "Tamil Nadu",
-        "addressCountry": "IN"
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Chennai"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      }
-    }
-    </script>
-    
-
-  <!-- SEO -->
   <meta charset="UTF-8" />
-  <title>24/7 Electrician in Chennai | Emergency Electrical & Plumbing Services</title>
-  <meta name="description"
-    content="Looking for a 24/7 electrician in Chennai? JV Home Services provides wiring, repairs, AC installation, plumbing, and emergency electrical services across Chennai. Call now for fast service." />
-  <meta name="keywords"
-    content="electrician in chennai, electrician near me, home electrician, electrical services" />
-    <meta property="og:title" content="24/7 Electrician in Chennai | JV Home Services" />
-<meta property="og:description" content="Emergency electrician and plumbing services across Chennai. Fast response & affordable pricing." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://yourdomain.com/" />
-<meta property="og:image" content="https://yourdomain.com/electrician-chennai.jpg" />
-
-<meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#00594E" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class'
-    }
-  </script>
-
-  <!-- Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    html { scroll-behavior: smooth; }
-
-    * {
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
-
-    /* Light Mode (Default) */
-    body {
-      background-color: #f9f9f9;
-      color: #1f2937;
-      font-family: 'Inter', sans-serif;
-    }
-
-    body .navbar { 
-      background-color: #00594E; 
-      border-color: rgba(255,255,255,0.15); 
-      color: white;
-    }
-    body .navbar a { color: white; }
-    body .navbar a:hover { color: #E8F5F0; }
-    
-    body .btn-primary { 
-      background-color: #00594E; 
-      color: white; 
-      border: none;
-    }
-    body .btn-primary:hover { background-color: #003f36; }
-    
-    body .section-dark { background-color: #00594E; color: white; }
-    body .section-light { background-color: #FFF6E4; color: #1f2937; }
-    body .card-service { 
-      background-color: #FFF6E4; 
-      color: #1f2937; 
-      border: 1px solid #E8D4C0; 
-    }
-    body .text-muted { color: #6b7280; }
-    body .footer { background-color: #003f36; color: #e5e7eb; }
-    body h1, body h2, body h3 { color: #1f2937; }
-
-    .section-dark h1, .section-dark h2, .section-dark h3 { color: white; }
-
-    /* Dark Mode */
-    body.dark-mode {
-      background-color: #0f1419;
-      color: #e5e7eb;
-    }
-
-    body.dark-mode .navbar { 
-      background-color: #0a2a26; 
-      border-color: rgba(255,255,255,0.1); 
-      color: #e5e7eb;
-    }
-    body.dark-mode .navbar a { color: #e5e7eb; }
-    body.dark-mode .navbar a:hover { color: #00d9b5; }
-    
-    body.dark-mode .btn-primary { 
-      background-color: #00d9b5; 
-      color: #0f1419; 
-    }
-    body.dark-mode .btn-primary:hover { background-color: #00a881; }
-    
-    body.dark-mode .section-dark { background-color: #0a2a26; color: #e5e7eb; }
-    body.dark-mode .section-light { background-color: #1a1f26; color: #e5e7eb; border: 1px solid #2a3a36; }
-    body.dark-mode .card-service { 
-      background-color: #1a1f26; 
-      color: #e5e7eb; 
-      border: 1px solid #2a3a36; 
-    }
-    body.dark-mode .text-muted { color: #9ca3af; }
-    body.dark-mode .footer { background-color: #050f0d; color: #9ca3af; }
-    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color: #ffffff; }
-
-    body #bulb-icon {
-      filter: drop-shadow(0 0 6px rgba(255,200,0,0.4));
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    body.dark-mode #bulb-icon {
-      filter: drop-shadow(0 0 8px rgba(0,217,181,0.5));
-    }
-
-    /* Bulb icon styles */
-    .bulb-icon svg {
-      width: 1.25rem;
-      height: 1.25rem;
-      display: block;
-      transition: filter 0.25s ease, fill 0.25s ease, transform 0.25s ease;
-      fill: #cbd5e1; /* default unlit color */
-    }
-
-    /* Lit state (when light theme is active) */
-    .bulb-icon.lit svg {
-      fill: #FFD24D;
-      filter: drop-shadow(0 0 10px rgba(255,200,80,0.9)) drop-shadow(0 0 18px rgba(255,180,50,0.6));
-      transform: scale(1.05);
-    }
-
-    /* Unlit state (dark theme) */
-    .bulb-icon.unlit svg {
-      fill: #94a3b8;
-      filter: none;
-      transform: scale(1);
-    }
-
-    /* Enhanced accessibility */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-    }
-
-    /* Better button contrast */
-    .btn-primary, .btn-primary:visited {
-      text-decoration: none;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    body .btn-white {
-      background-color: white;
-      color: #00594E;
-      border: 2px solid white;
-    }
-    
-    body .btn-white:hover {
-      background-color: #f3f4f6;
-      color: #00594E;
-    }
-
-    body.dark-mode .btn-white {
-      background-color: white;
-      color: #0a2a26;
-    }
-    
-    body.dark-mode .btn-white:hover {
-      background-color: #f0f0f0;
-    }
-
-    /* Section spacing */
-    section {
-      scroll-margin-top: 6rem;
-    }
-
-    /* Enhanced responsiveness for small screens */
-    @media (max-width: 480px) {
-      .section-dark, .section-light {
-        padding-top: 3rem !important;
-        padding-bottom: 3rem !important;
-      }
-      .text-4xl {
-        font-size: 1.875rem !important;
-      }
-      .text-3xl {
-        font-size: 1.5rem !important;
-      }
-      .text-2xl {
-        font-size: 1.25rem !important;
-      }
-      .text-lg {
-        font-size: 1rem !important;
-      }
-      .text-base {
-        font-size: 0.875rem !important;
-      }
-      .btn-primary, .btn-white {
-        padding: 0.5rem 1rem !important;
-        font-size: 0.875rem !important;
-      }
-      .card-service {
-        padding: 1rem !important;
-      }
-      .max-w-6xl {
-        max-width: 100% !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-      }
-      .max-w-7xl {
-        max-width: 100% !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-      }
-      .grid {
-        grid-template-columns: 1fr !important;
-      }
-
-      .w-full {
-        width: 100% !important;
-      }
-      .order-first {
-        order: 0 !important;
-      }
-      .mb-6 {
-        margin-bottom: 1.5rem !important;
-      }
-      .gap-8 {
-        gap: 1rem !important;
-      }
-      .gap-6 {
-        gap: 1rem !important;
-      }
-      .gap-4 {
-        gap: 0.5rem !important;
-      }
-      .navbar .text-base {
-        font-size: 0.875rem !important;
-      }
-      .navbar .text-lg {
-        font-size: 1rem !important;
-      }
-    }
-
-    /* Additional responsiveness for tablet and larger screens */
-    @media (max-width: 768px) {
-      .section-light {
-        padding-top: 2rem !important;
-        padding-bottom: 2rem !important;
-      }
-      .text-3xl {
-        font-size: 1.5rem !important;
-      }
-      .text-lg {
-        font-size: 1rem !important;
-      }
-      .gap-6 {
-        gap: 1.5rem !important;
-      }
-      .max-w-7xl {
-        padding-left: 1.5rem !important;
-        padding-right: 1.5rem !important;
-      }
-      /* Stat boxes responsiveness */
-      .stat-boxes {
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        gap: 1rem !important;
-      }
-      .stat-box {
-        width: calc(50% - 0.5rem) !important;
-        min-width: 140px !important;
-      }
-    }
-
-    @media (max-width: 1024px) {
-      .section-light {
-        padding-top: 2.5rem !important;
-        padding-bottom: 2.5rem !important;
-      }
-      .text-3xl {
-        font-size: 1.75rem !important;
-      }
-      .text-lg {
-        font-size: 1.125rem !important;
-      }
-      .gap-6 {
-        gap: 2rem !important;
-      }
-      /* Stat boxes responsiveness */
-      .stat-boxes {
-        gap: 1.5rem !important;
-      }
-      .stat-box {
-        width: 180px !important;
-      }
-    }
-
-  </style>
+  <title>JV Home Services | Electrical & Plumbing Services Chennai</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Josefin+Sans:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 
 </head>
 
-<body class="font-[Inter] pt-16 md:pt-24 overflow-x-hidden">
+<body>
 
-<!-- ================= NAVBAR ================= -->
-<header class="navbar fixed top-0 inset-x-0 z-50 border-b shadow-md">
+  <!-- NAV -->
+  <header>
+    <div class="logo-wrap">
+      <div class="logo-icon" style="background: #2563eb; border-radius: 6px; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; font-size: 0.95rem;">JV</div>
+      <span class="logo-text">JV <em>Home services</em></span>
+    </div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+918939726916" class="nav-btn" style="background: var(--rust); color: #0c1517 !important; border-radius: 50px; padding: 8px 20px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; transition: transform 0.2s;"><span style="font-size: 0.8rem;">📞</span> Call</a>
+    </nav>
+    <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
 
-  <div class="max-w-6xl mx-auto px-4 h-16 md:h-24 flex items-center justify-between">
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+918939726916" class="nav-btn" style="background: var(--rust); color: #0c1517 !important; border-radius: 50px; padding: 10px 24px; font-weight: 700; text-align: center; display: block; margin-top: 1rem;">📞 Call Now</a>
+  </nav>
 
-    <!-- Logo -->
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-500 rounded-lg flex items-center justify-center text-xs font-bold text-white">
-        JV
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div>
+        <div class="hero-eyebrow">Certified Electrical Contractors — Since 2005</div>
+        <h1 class="hero-heading">
+          Current<br />that <em>never</em><br />fails you.
+        </h1>
+        <p class="hero-body">
+          Precision electrical work for homes, offices, and industrial facilities across Chennai.
+          Every wire placed with care. Every circuit built to last.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-filled">Request a Quote</a>
+          <a href="#services" class="btn-ghost">View Services</a>
+        </div>
       </div>
-      <span class="text-base md:text-lg font-bold tracking-wide hidden sm:inline">
-        JV Home services
-      </span>
-      <span class="text-base md:text-lg font-bold tracking-wide sm:hidden">
-        JV
-      </span>
+      <div class="hero-stats-row">
+        <div>
+          <div class="h-stat-num">20+</div>
+          <div class="h-stat-label">Years Active</div>
+        </div>
+        <div>
+          <div class="h-stat-num">5,800+</div>
+          <div class="h-stat-label">Projects Done</div>
+        </div>
+        <div>
+          <div class="h-stat-num">98%</div>
+          <div class="h-stat-label">Client Satisfaction</div>
+        </div>
+      </div>
     </div>
 
-    <!-- Nav -->
-    <nav class="hidden md:flex space-x-8 text-sm font-medium">
-      <a href="electrician-near-me.html" class="hover:text-opacity-80 transition">Home</a>
-      <a href="#about" class="hover:text-opacity-80 transition">About</a>
-      <a href="#services" class="hover:text-opacity-80 transition">Services</a>
-      <a href="#contact" class="hover:text-opacity-80 transition">Contact</a>
-    </nav>
-
-    <!-- Right controls -->
-    <div class="flex items-center gap-2 md:gap-4">
-      <!-- Hamburger Menu -->
-      <button id="hamburger-toggle" class="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition" aria-label="Toggle menu" title="Toggle menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-
-      <!-- Theme Toggle -->
-      <button id="bulb-toggle"
-              class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full
-                     bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600
-                     transition"
-              aria-label="Toggle theme"
-              title="Toggle theme"
-              aria-pressed="false">
-        <span id="bulb-icon" class="bulb-icon" role="img" aria-hidden="true">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M9 18h6v1a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1v-1zm3-16a6 6 0 0 0-6 6c0 2.21 1.2 3.86 2.11 4.77.63.63.89 1.38.89 2.23V17h6v-1c0-.85.26-1.6.89-2.23C17.8 11.86 19 10.21 19 8a6 6 0 0 0-7-6z"/>
+    <div class="hero-right">
+      <div class="hero-right-top">
+        <div class="trust-pill"><span class="dot"></span>CPWD Licensed · ISI Certified</div>
+        <div class="trust-pill"><span class="dot"></span>24 / 7 Emergency Response</div>
+        <div class="trust-pill"><span class="dot"></span>All Work Fully Insured</div>
+        <div style="margin-top:auto;border-top:1px solid var(--cream3);padding-top:1.5rem">
+          <p style="font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--ink2);line-height:1.6">
+            "Electrical excellence is not just about wiring — it's about the trust we build with every home we enter."
+          </p>
+          <p style="font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);margin-top:.8rem">—
+            Founder, JV Home Services</p>
+        </div>
+      </div>
+      <div class="hero-img-placeholder">
+        <div class="elec-art">
+          <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="280" fill="#E0D9CE" />
+            <!-- Circuit pattern -->
+            <line x1="40" y1="140" x2="160" y2="140" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="160" y1="140" x2="160" y2="90" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="160" y1="90" x2="260" y2="90" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="260" y1="90" x2="260" y2="140" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="260" y1="140" x2="380" y2="140" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="160" y1="140" x2="160" y2="190" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="160" y1="190" x2="260" y2="190" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="260" y1="190" x2="260" y2="140" stroke="#C4A08A" stroke-width="1.5" />
+            <!-- Nodes -->
+            <circle cx="40" cy="140" r="5" fill="#C4421A" />
+            <circle cx="160" cy="140" r="4" fill="#C4421A" opacity=".7" />
+            <circle cx="260" cy="140" r="4" fill="#C4421A" opacity=".7" />
+            <circle cx="380" cy="140" r="5" fill="#C4421A" />
+            <circle cx="160" cy="90" r="3.5" fill="#3D3830" />
+            <circle cx="260" cy="90" r="3.5" fill="#3D3830" />
+            <circle cx="160" cy="190" r="3.5" fill="#3D3830" />
+            <circle cx="260" cy="190" r="3.5" fill="#3D3830" />
+            <!-- Resistor on top -->
+            <rect x="195" y="83" width="30" height="14" fill="none" stroke="#C4A08A" stroke-width="1.5" rx="2" />
+            <!-- Capacitor on bottom -->
+            <line x1="205" y1="183" x2="205" y2="197" stroke="#C4A08A" stroke-width="1.5" />
+            <line x1="215" y1="183" x2="215" y2="197" stroke="#C4A08A" stroke-width="1.5" />
+            <!-- Labels -->
+            <text x="210" y="70" text-anchor="middle" font-size="9" fill="#9A8E84"
+              font-family="Josefin Sans, sans-serif" letter-spacing="1">CIRCUIT DESIGN</text>
+            <text x="210" y="220" text-anchor="middle" font-size="9" fill="#9A8E84"
+              font-family="Josefin Sans, sans-serif" letter-spacing="1">PRECISION WORK</text>
+            <!-- Big bolt -->
+            <text x="210" y="152" text-anchor="middle" font-size="48" fill="#C4421A" opacity=".12"
+              font-family="sans-serif">⚡</text>
           </svg>
-        </span>
-      </button>
-
-      <!-- Call CTA -->
-      <a href="tel:8939726916" class="inline-block">
-        <span class="btn-primary px-3 py-1 md:px-4 md:py-2 rounded-full font-semibold shadow-lg hover:scale-105 transition text-xs md:text-sm">
-          📞 Call
-        </span>
-      </a>
-    </div>
-
-  </div>
-
-  <!-- Mobile Nav -->
-  <div id="mobile-nav" class="hidden md:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
-    <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col space-y-4 text-sm font-medium text-black dark:text-gray-200">
-      <a href="electrician-near-me.html" class="hover:text-opacity-80 transition">Home</a>
-      <a href="#about" class="hover:text-opacity-80 transition">About</a>
-      <a href="#services" class="hover:text-opacity-80 transition">Services</a>
-      <a href="#contact" class="hover:text-opacity-80 transition">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<!-- ================= HOME ================= -->
-<div id="home" class="scroll-mt-24"></div>
-
-<section class="section-dark py-20 md:py-24">
-
-  <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
-
-    <!-- Left -->
-    <div class="text-center md:text-left">
-      <h1 class="text-4xl md:text-5xl font-bold leading-tight text-white mb-4">
-        Trusted Electrician & Plumber in Chennai
-      </h1>
-
-      <p class="text-lg text-white max-w-xl leading-relaxed mb-6">
-        24/7 emergency electrician and plumbing services across Chennai.
-        Fast response, affordable pricing, and professional technicians.
-      </p>
-
-      <div class="flex gap-4 flex-wrap justify-center md:justify-start">
-        <a href="tel:8939726916"
-           class="btn-white px-8 py-4 rounded-full font-semibold shadow-xl hover:scale-105 transition text-base">
-          📞 Call Now
-        </a>
-
-        <a href="#contact"
-           class="px-8 py-4 border-2 border-white rounded-full font-semibold text-white hover:bg-white hover:text-green-700 transition text-base">
-          📍 Contact Me
+        </div>
+        <a href="#contact" class="announce-bar">
+          <span>Free Estimates</span>
+          <strong>Book Today</strong>
+          <span>→</span>
         </a>
       </div>
     </div>
+  </section>
 
-    <!-- Right Image -->
-    <div class="flex justify-center md:justify-end order-first md:order-none mb-6 md:mb-0">
-      <img
-        src="electrician-chennai-service.jpg"
-        alt="Professional Electrician in Chennai"
-        loading="lazy"
-        class="w-full max-w-sm md:max-w-md rounded-3xl drop-shadow-2xl"
-      />
+  <!-- ABOUT -->
+  <section id="about" style="padding: 6rem 5%; background: var(--cream2); border-top: 1px solid var(--cream3);">
+    <div class="about-container-card">
+      <div class="about-content">
+        <h2 class="about-title">About JV Electrical Services</h2>
+        <p class="about-text">
+          We are a trusted team in Chennai providing fast, safe and reliable home electrical and plumbing services. From emergency repairs to planned installations, we deliver professional workmanship, transparent pricing and a satisfaction guarantee on every job.
+        </p>
+        <div class="about-buttons">
+          <a href="#contact" class="btn-filled">Get a free estimate</a>
+          <a href="tel:+918939726916" class="btn-white-call">Call Now</a>
+        </div>
+      </div>
+      <div class="about-specialties">
+        <h3 class="specialties-title">What we specialize in</h3>
+        <ul class="specialties-list">
+          <li><span class="checkmark">✓</span> Home wiring & rewiring</li>
+          <li><span class="checkmark">✓</span> Fault finding & repairs</li>
+          <li><span class="checkmark">✓</span> AC & TV installation</li>
+          <li><span class="checkmark">✓</span> Washing machine & kitchen appliance repair</li>
+          <li><span class="checkmark">✓</span> Leak detection & pipeline repairs</li>
+          <li><span class="checkmark">✓</span> Tap, shower & faucet installation</li>
+          <li><span class="checkmark">✓</span> Safety inspections & earthing checks</li>
+          <li><span class="checkmark">✓</span> Preventive maintenance plans</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELECTRICALS -->
+  <section id="electricals">
+    <div class="elec-top">
+      <div>
+        <div class="section-marker">Electrical Systems</div>
+        <h2 class="section-h">What we <em>work</em> with.</h2>
+      </div>
+      <p>Our technicians are skilled across the full spectrum of modern electrical systems — from domestic switchboards
+        to industrial automation panels.</p>
     </div>
 
-  </div>
-</section>
+    <table class="elec-table">
+      <tbody>
+        <tr>
+          <td class="eicon">⚡</td>
+          <td class="ename">LT / HT Panels</td>
+          <td class="edesc">Low tension and high tension distribution boards, MCC panels, and PFC systems.</td>
+          <td><span class="etag">Industrial</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">🔌</td>
+          <td class="ename">Internal Wiring</td>
+          <td class="edesc">Concealed conduit and open surface wiring for homes, offices, and commercial spaces.</td>
+          <td><span class="etag">Residential</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">💡</td>
+          <td class="ename">LED Lighting</td>
+          <td class="edesc">Energy-efficient LED systems, architectural lighting, and smart dimmer controls.</td>
+          <td><span class="etag">All Types</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">🔋</td>
+          <td class="ename">UPS & Inverters</td>
+          <td class="edesc">Online and offline UPS installation, battery systems, and preventive AMC.</td>
+          <td><span class="etag">Commercial</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">☀️</td>
+          <td class="ename">Solar PV Systems</td>
+          <td class="edesc">Grid-tied rooftop solar with net metering, MNRE compliance, and maintenance contracts.</td>
+          <td><span class="etag">Green Energy</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">🛡️</td>
+          <td class="ename">Earthing & Surge Protection</td>
+          <td class="edesc">Chemical earthing, lightning arrestors, and SPD installation for complete safety.</td>
+          <td><span class="etag">Safety</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">🤖</td>
+          <td class="ename">Building Automation</td>
+          <td class="edesc">PLC/SCADA systems, smart building controls, and energy management integration.</td>
+          <td><span class="etag">Automation</span></td>
+        </tr>
+        <tr>
+          <td class="eicon">🔥</td>
+          <td class="ename">Fire Alarm Systems</td>
+          <td class="edesc">Addressable fire detection, emergency lighting, and PA system integration.</td>
+          <td><span class="etag">Safety</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-<!-- ================= ABOUT ================= -->
-<div id="about" class="scroll-mt-24"></div>
-<section class="section-light py-16 md:py-20 relative overflow-hidden">
-  <!-- Background decoration -->
-  <div class="absolute inset-0 opacity-5">
-    <div class="absolute top-10 left-10 w-32 h-32 bg-green-500 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-10 right-10 w-40 h-40 bg-blue-500 rounded-full blur-3xl"></div>
-  </div>
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-head">
+      <div>
+        <div class="section-marker">What We Offer</div>
+        <h2 class="section-h">Services for every <em>scale.</em></h2>
+      </div>
+      <a href="#contact" class="btn-filled">Get a Quote →</a>
+    </div>
 
-  <div class="max-w-7xl mx-auto px-6 relative z-10">
-    <div>
-      <!-- Single boxed About panel with right-side specialization card -->
-      <div class="w-full bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 rounded-3xl p-6 md:p-10 shadow-2xl border border-gray-100 dark:border-gray-700">
-        <div class="flex flex-col md:flex-row items-start gap-6 md:gap-8">
-          <!-- Main description (left, flexible) -->
-          <div class="md:flex-1">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">About JV Electrical Services</h2>
-            <p class="text-lg leading-relaxed mb-6 text-gray-700 dark:text-gray-300 max-w-prose">
-              We are a trusted team in Chennai providing fast, safe and reliable home electrical and plumbing services. From emergency repairs to planned installations, we deliver professional workmanship, transparent pricing and a satisfaction guarantee on every job.
-            </p>
+    <div class="services-layout">
+      <a href="services/home-appliances.html" class="svc" style="text-decoration:none; display:block;">
+        <span class="svc-n">01</span>
+        <h3>Home Appliances</h3>
+        <p>Professional repair for AC, TV, Washing Machine, Fans, Lights and Refrigerators at your doorstep.
+        </p>
+        <span class="svc-tag">Homes & Apartments</span>
+        <span class="svc-arrow">→</span>
+      </a>
+      <a href="services/kitchen-appliances.html" class="svc featured" style="text-decoration:none; display:block;">
+        <span class="svc-n">02</span>
+        <h3>Kitchen Appliances</h3>
+        <p>Expert service for Microwaves, Chimneys, Water Purifiers, Hobs, and other kitchen essentials.</p>
+        <span class="svc-tag">Kitchen Solutions</span>
+        <span class="svc-arrow" style="color:var(--rust)">→</span>
+      </a>
+      <a href="services/plumbing-services-chennai.html" class="svc" style="text-decoration:none; display:block;">
+        <span class="svc-n">03</span>
+        <h3>Plumbing Services</h3>
+        <p>Rapid response for leaks, taps, tanks, pipes, and full bathroom plumbing solutions across Chennai.</p>
+        <span class="svc-tag">24 / 7 Service</span>
+        <span class="svc-arrow">→</span>
+      </a>
+      <a href="services/maintenance-plans.html" class="svc" style="text-decoration:none; display:block;">
+        <span class="svc-n">04</span>
+        <h3>Maintenance Plans</h3>
+        <p>Annual maintenance contracts covering scheduled inspections and preventive care for all your home assets.</p>
+        <span class="svc-tag">AMC & Care</span>
+        <span class="svc-arrow">→</span>
+      </a>
+      <a href="services/commercial-work.html" class="svc" style="text-decoration:none; display:block;">
+        <span class="svc-n">05</span>
+        <h3>Commercial Work</h3>
+        <p>Full office fitouts, factory electrification, HT/LT work, DG connections, and industrial load management.</p>
+        <span class="svc-tag">Offices & Factories</span>
+        <span class="svc-arrow">→</span>
+      </a>
+      <a href="services/safety-audits.html" class="svc" style="text-decoration:none; display:block;">
+        <span class="svc-n">06</span>
+        <h3>Safety Audits</h3>
+        <p>Certified electrical safety audits, IS 3043 compliance checks, risk assessments, and remediation advisory.
+        </p>
+        <span class="svc-tag">Certified Reports</span>
+        <span class="svc-arrow">→</span>
+      </a>
+    </div>
+  </section>
 
-            <div class="flex gap-4 justify-center md:justify-start">
-              <a href="#contact" class="btn-primary px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">Get a free estimate</a>
-              <a href="tel:8939726916" class="btn-white px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">Call Now</a>
-            </div>
-          </div>
-          
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left">
+      <div class="section-marker">Reach Us</div>
+      <h2 class="section-h">Let's start your <em>project.</em></h2>
+      <p>Whether it's a quick repair or a full installation, we're ready. Fill the form or contact us directly — we
+        respond within 2 hours.</p>
 
-          <!-- Specialization card (responsive width, fully aligned) -->
-          <div class="w-full md:w-1/2 lg:w-2/5 flex-shrink-0">
-            <div class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 p-4 md:p-6 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-600">
-              <h3 class="text-lg font-bold mb-3 text-center text-gray-800 dark:text-gray-200">What we specialize in</h3>
-              <ul class="grid grid-cols-1 gap-2 text-sm">
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Home wiring & rewiring</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Fault finding & repairs</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">AC & TV installation</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Washing machine & kitchen appliance repair</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Leak detection & pipeline repairs</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Tap, shower & faucet installation</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Safety inspections & earthing checks</span>
-                </li>
-                <li class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors duration-200">
-                  <svg class="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                  <span class="text-gray-700 dark:text-gray-300">Preventive maintenance plans</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+      <div class="contact-detail-list">
+        <div class="cdl-item">
+          <div class="cdl-ico">📞</div>
+          <div><strong>Phone</strong><span>+91 89397 26916</span></div>
+        </div>
+        <div class="cdl-item">
+          <div class="cdl-ico">✉️</div>
+          <div><strong>Email</strong><span>hello@jvhomeservices.in</span></div>
+        </div>
+        <div class="cdl-item">
+          <div class="cdl-ico">📍</div>
+          <div><strong>Address</strong><span>18 Nungambakkam High Road, Chennai — 600034</span></div>
+        </div>
+        <div class="cdl-item">
+          <div class="cdl-ico">🕐</div>
+          <div><strong>Hours</strong><span>Mon–Sat 8am–7pm · Emergency 24/7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="section-marker" style="color:var(--rust)">Send a Message</div>
+      <h2 class="section-h" style="margin-bottom:2rem">Tell us what<br />you <em>need.</em></h2>
+
+      <div class="cf-row">
+        <div>
+          <label class="cf-label">First Name</label>
+          <input class="cf-input" type="text" placeholder="Priya" />
+        </div>
+        <div>
+          <label class="cf-label">Last Name</label>
+          <input class="cf-input" type="text" placeholder="Rajan" />
         </div>
       </div>
 
-      
-      <!-- Bottom-centered stat boxes -->
-      <div class="stat-boxes flex justify-center gap-6 mt-6 md:mt-8">
-        <div class="stat-box bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md w-40 md:w-52 text-center">
-          <div class="text-2xl md:text-3xl font-bold text-green-700 dark:text-green-300">8+</div>
-          <div class="text-sm text-muted mt-1">Years Experience</div>
+      <div class="cf-row">
+        <div>
+          <label class="cf-label">Phone</label>
+          <input class="cf-input" type="tel" placeholder="+91 89397 26916" />
         </div>
-        <div class="stat-box bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md w-40 md:w-52 text-center">
-          <div class="text-2xl md:text-3xl font-bold text-green-700 dark:text-green-300">1200+</div>
-          <div class="text-sm text-muted mt-1">Jobs Completed</div>
-        </div>
-        <div class="stat-box bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md w-40 md:w-52 text-center">
-          <div class="text-2xl md:text-3xl font-bold text-green-700 dark:text-green-300">4.9★</div>
-          <div class="text-sm text-muted mt-1">Client Rating</div>
-        </div>
-        <div class="stat-box bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md w-40 md:w-52 text-center">
-          <div class="text-2xl md:text-3xl font-bold text-green-700 dark:text-green-300">15+</div>
-          <div class="text-sm text-muted mt-1">Cities Served</div>
+        <div>
+          <label class="cf-label">Email</label>
+          <input class="cf-input" type="email" placeholder="priya@email.com" />
         </div>
       </div>
+
+      <label class="cf-label">Service Required</label>
+      <select class="cf-select">
+        <option value="">Choose a service...</option>
+        <option>Residential Electrical</option>
+        <option>Commercial / Industrial</option>
+        <option>Emergency Repair</option>
+        <option>Solar Installation</option>
+        <option>AMC & Maintenance</option>
+        <option>Safety Audit</option>
+        <option>Other</option>
+      </select>
+
+      <label class="cf-label">Message</label>
+      <textarea class="cf-textarea" placeholder="Describe your requirement in detail..."></textarea>
+
+      <button class="cf-btn">Send Message</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= SERVICES ================= -->
-<div id="services" class="scroll-mt-24"></div>
-<section class="py-20 md:py-24 bg-white dark:bg-gray-900">
-
-  <div class="max-w-6xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center text-green-700">
-      Our Services
-    </h2>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <a href="services/home-appliances.html"
-         class="card-service p-8 rounded-3xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-        <div class="text-4xl mb-4">🏠</div>
-        <h3 class="text-xl font-semibold mb-3">Home Appliances</h3>
-        <p class="text-muted text-sm md:text-base">
-          AC • TV • Washing Machine • Fan • Lights • Refrigerator • And more
-        </p>
-      </a>
-
-      <a href="services/kitchen-appliances.html"
-         class="card-service p-8 rounded-3xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-        <div class="text-4xl mb-4">🍳</div>
-        <h3 class="text-xl font-semibold mb-3">Kitchen Appliances</h3>
-        <p class="text-muted text-sm md:text-base">
-          Fridge • Chimney • RO • Mixie • Oven • Microwave • Dishwasher
-        </p>
-      </a>
-
-      <a href="services/plumbing-services-chennai.html"
-         class="card-service p-8 rounded-3xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-        <div class="text-4xl mb-4">🚰</div>
-        <h3 class="text-xl font-semibold mb-3">Plumbing Services</h3>
-        <p class="text-muted text-sm md:text-base">
-          Pipe • Motor • Tap • Shower • Flush • Toilet
-        </p>
-      </a>
-
-      <a href="services/maintenance-plans.html"
-         class="card-service p-8 rounded-3xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
-        <div class="text-4xl mb-4">🔧</div>
-        <h3 class="text-xl font-semibold mb-3">Maintenance Plans</h3>
-        <p class="text-muted text-sm md:text-base">
-          Monthly • Annual • Quarterly • Preventive Checks • Emergency Support
-        </p>
-      </a>
+  <!-- EMERGENCY CTA BANNER -->
+  <section id="emergency-cta">
+    <div class="emergency-cta-container">
+      <h2 class="emergency-title">Need an Electrician & Plumber Immediately?</h2>
+      <p class="emergency-subtitle">Available 24/7 for emergency electrical services. Call or WhatsApp us now!</p>
+      <div class="emergency-buttons">
+        <a href="tel:+918939726916" class="emergency-btn btn-call">
+          <span class="phone-icon">📞</span> Call Now: +91-8939726916
+        </a>
+        <a href="https://wa.me/918939726916" target="_blank" rel="noopener noreferrer" class="emergency-btn btn-whatsapp">
+          <span class="whatsapp-icon">💬</span> WhatsApp Now
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= CONTACT ================= -->
-<div id="contact" class="scroll-mt-24"></div>
-<section class="section-dark py-20 md:py-24 text-center">
-  <div class="max-w-4xl mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold mb-8">
-    Need an Electrician & Plumber Immediately?
-  </h2>
-    <p class="text-lg mb-10 opacity-90">
-      Available 24/7 for emergency electrical services. Call or WhatsApp us now!
-    </p>
-
-    <div class="flex justify-center gap-6 flex-wrap">
-    <a href="tel:8939726916"
-         class="btn-white px-8 md:px-12 py-4 md:py-5 rounded-full font-bold shadow-xl hover:scale-105 transition text-base md:text-lg">
-        📞 Call Now: +91-8939726916  
-    </a>
-    <a href="https://wa.me/918939726916"
-         class="bg-green-500 hover:bg-green-600 text-white px-8 md:px-12 py-4 md:py-5 rounded-full font-bold shadow-xl hover:scale-105 transition text-base md:text-lg">
-        💬 WhatsApp Now
-    </a>
-  </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="footer py-8 text-center text-sm">
-  <div class="max-w-6xl mx-auto px-4">
-    <p class="mb-3">© 2025 JV Home Services. All rights reserved.</p>
-    <p class="text-xs opacity-75">
-      Available 24/7 | Emergency Support | Professional Electricians & Plumber | Chennai
-    </p>
-  </div>
-</footer>
-
-<script src="main.js"></script>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">JV <em>Home services</em></span>
+        <p>Trusted electrical and plumbing contractors serving Chennai. Licensed, insured, and always on time.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Residential</a></li>
+          <li><a href="#services">Commercial</a></li>
+          <li><a href="#services">Emergency</a></li>
+          <li><a href="#services">Plumbing</a></li>
+          <li><a href="#services">AMC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Licenses</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom" style="flex-direction: column; gap: 0.5rem; text-align: center; align-items: center;">
+      <p style="color: #6b6257;">© 2025 <span>JV Home Services</span>. All rights reserved.</p>
+      <p style="color: #3d3830; font-size: 0.7rem; letter-spacing: 0.5px;">Available 24/7 | Emergency Support | Professional Electricians & Plumber | Chennai</p>
+    </div>
+  </footer>
 
 </body>
+
 </html>
